@@ -1,0 +1,32 @@
+<div class="orders-container">
+  <h2>Orders</h2>
+
+  <table class="orders-table">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Order Ref#</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let order of orders">
+      <td>{{ order.orderId }}</td>
+      <td>{{ order.customer?.name }} {{ order.customer?.surname }}</td>
+      <td>{{ order.product?.name }}</td>
+      <td>{{ order.quantity }}</td>
+      <td>{{ order.orderReferenceNumber }}</td>
+      <td class="actions">
+        <button class="delete-btn" (click)="deleteOrder(order.orderId)">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && orders.length === 0" class="no-data">
+    No orders yet.
+  </div>
+</div>

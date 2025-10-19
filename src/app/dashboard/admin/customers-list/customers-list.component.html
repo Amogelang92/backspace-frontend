@@ -1,0 +1,56 @@
+<div class="customers-container">
+  <h2>Customers List</h2>
+
+  <table class="customers-table">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Full Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Role</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let customer of customers">
+      <td>{{ customer.customerId }}</td>
+      <td>{{ customer.name }} {{ customer.surname }}</td>
+      <td>{{ customer.email }}</td>
+      <td>{{ customer.phoneNr }}</td>
+      <td>{{ customer.role?.name }}</td>
+      <td class="actions">
+        <button class="view-btn" (click)="viewCustomer(customer)">View</button>
+        <button class="delete-btn" (click)="deleteCustomer(customer.customerId)">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal">
+    <h3>Customer Details</h3>
+    <p><strong>Name:</strong> {{ selectedCustomer?.name }} {{ selectedCustomer?.surname }}</p>
+    <p><strong>Email:</strong> {{ selectedCustomer?.email }}</p>
+    <p><strong>Phone:</strong> {{ selectedCustomer?.phoneNr }}</p>
+    <p><strong>Role:</strong> {{ selectedCustomer?.role?.name }}</p>
+
+    <button class="close-btn" (click)="closeModal()">Close</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="showEditModal">
+  <div class="modal">
+    <h3>Customer Details</h3>
+    <p><strong>Name:</strong> {{ selectedCustomer?.name }} {{ selectedCustomer?.surname }}</p>
+    <p><strong>Email:</strong> {{ selectedCustomer?.email }}</p>
+    <p><strong>Phone:</strong> {{ selectedCustomer?.phoneNr }}</p>
+    <p><strong>Role:</strong> {{ selectedCustomer?.role?.name }}</p>
+
+    <button class="close-btn fa-pull-right" (click)="closeEditModal()">Close</button>
+
+  </div>
+</div>
+

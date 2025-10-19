@@ -1,0 +1,48 @@
+<div class="orders-container">
+  <h2>My Orders</h2>
+
+  <table class="orders-table" *ngIf="orders && orders.length; else noOrders">
+    <thead>
+    <tr>
+      <th>Reference</th>
+      <th>Product</th>
+      <th>Quantity</th>
+      <th class="actions">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let order of orders">
+      <td>{{ order.orderReferenceNumber }}</td>
+      <td>{{ order.product.name }}</td>
+      <td>{{ order.quantity }}</td>
+      <td class="actions">
+        <button class="update-btn" (click)="updateOrder(order)">Update</button>
+        <button class="delete-btn" (click)="deleteOrder(order)">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noOrders>
+    <p class="no-data">No orders found.</p>
+  </ng-template>
+
+</div>
+
+<div class="modal" *ngIf="showModal">
+  <div class="modal-content">
+    <h3>Order {{ selectedOrder?.orderReferenceNumber }}</h3>
+    <!--      <p><strong>Price:</strong> R{{ selectedOrder?.product.price }}</p>-->
+    <label>Quantity:</label>
+    <input type="number" [(ngModel)]="quantity" min="1" />
+
+    <div class="modal-buttons">
+      <button (click)="updateConfirmOrder(selectedOrder)">Update Order</button>
+      <button class="cancel" (click)="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+
+

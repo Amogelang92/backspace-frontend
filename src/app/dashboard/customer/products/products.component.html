@@ -1,0 +1,23 @@
+<h2>  Available Products</h2>
+<div class="products-container">
+  <div class="product-card" *ngFor="let product of products">
+    <h4>{{ product.name }}</h4>
+    <p>{{ product.description }}</p>
+    <p><strong>Price:</strong> R{{ product.price }}</p>
+    <button (click)="openOrderModal(product)">Order</button>
+  </div>
+</div>
+
+<div class="modal" *ngIf="showModal">
+  <div class="modal-content">
+    <h3>Order {{ selectedProduct?.name }}</h3>
+    <p><strong>Price:</strong> R{{ selectedProduct?.price }}</p>
+    <label>Quantity:</label>
+    <input type="number" [(ngModel)]="quantity" min="1" />
+
+    <div class="modal-buttons">
+      <button (click)="confirmOrder(selectedProduct)">Confirm</button>
+      <button class="cancel" (click)="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>

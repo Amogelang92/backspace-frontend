@@ -1,0 +1,58 @@
+<div class="register-container">
+  <div class="register-card">
+    <h2 class="register-title">Create Account</h2>
+    <p class="register-subtitle">Register to start using Backspace</p>
+
+    <form [formGroup]="registerForm" class="register-form">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" formControlName="name" placeholder="John" />
+        <span class="text-danger error">Name is required</span>
+      </div>
+
+      <div class="form-group">
+        <label>Surname</label>
+        <input type="text" formControlName="surname" placeholder="Doe" />
+        <div class="error" *ngIf="registerForm.get('surname')?.invalid && registerForm.get('surname')?.touched">
+          Surname is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" formControlName="phoneNr" placeholder="e.g. 0821234567" />
+        <div class="error" *ngIf="registerForm.get('phoneNr')?.invalid && registerForm.get('phoneNr')?.touched">
+          Enter a valid 10-digit phone number
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="you@example.com" />
+        <div class="error" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+          Enter a valid email
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="••••••••" />
+        <div class="error" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+          Minimum 6 characters required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" formControlName="confirmPassword" placeholder="••••••••" />
+        <div class="error" *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+          Please confirm your password
+        </div>
+      </div>
+
+      <button (click)="onSubmit()" class="btn-primary">
+        Register
+      </button>
+    </form>
+  </div>
+</div>

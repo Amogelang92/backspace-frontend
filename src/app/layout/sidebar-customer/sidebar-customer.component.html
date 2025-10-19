@@ -1,0 +1,27 @@
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <h2>Customer</h2>
+  </div>
+
+  <ul class="menu-list">
+    <li (click)="dashboard()" routerLinkActive="active">
+      <i class="fas fa-home"></i> Dashboard
+    </li>
+
+    <li (click)="products()" routerLinkActive="active">
+      <i class="fas fa-shopping-cart"></i> Order Products
+    </li>
+
+    <li (click)="myOrders()" routerLinkActive="active">
+      <i class="fas fa-list"></i> My Orders
+    </li>
+
+    <li (click)="profile()" routerLinkActive="active">
+      <i class="fas fa-user"></i> Profile
+    </li>
+
+    <li class="logout" (click)="logout()">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </li>
+  </ul>
+</nav>
