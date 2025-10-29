@@ -39,7 +39,6 @@ export class RegisterComponent {
     this.customerModel.phoneNr = this.registerForm.value.phoneNr;
     this.customerModel.email = this.registerForm.value.email;
     this.customerModel.password = this.registerForm.value.password;
-    console.log(this.customerModel);
     this.customerService.registerCustomer(this.customerModel).subscribe(
       data => {
         alert('Registration successful! You can now log in.');

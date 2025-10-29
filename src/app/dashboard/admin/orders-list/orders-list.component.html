@@ -4,21 +4,23 @@
   <table class="orders-table">
     <thead>
     <tr>
-      <th>ID</th>
+      <th>Order Ref#</th>
       <th>Customer</th>
       <th>Product</th>
       <th>Qty</th>
-      <th>Order Ref#</th>
+      <th>Price (each)</th>
+      <th>Total</th>
       <th>Actions</th>
     </tr>
     </thead>
     <tbody>
     <tr *ngFor="let order of orders">
-      <td>{{ order.orderId }}</td>
+      <td>{{ order.orderReferenceNumber }}</td>
       <td>{{ order.customer?.name }} {{ order.customer?.surname }}</td>
       <td>{{ order.product?.name }}</td>
       <td>{{ order.quantity }}</td>
-      <td>{{ order.orderReferenceNumber }}</td>
+      <td>R{{ order.product.price | number:'1.2-2' }}</td>
+      <td>R{{ order.quantity * order.product.price | number:'1.2-2' }}</td>
       <td class="actions">
         <button class="delete-btn" (click)="deleteOrder(order.orderId)">Delete</button>
       </td>

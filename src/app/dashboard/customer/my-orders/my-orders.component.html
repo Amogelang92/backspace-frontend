@@ -4,9 +4,11 @@
   <table class="orders-table" *ngIf="orders && orders.length; else noOrders">
     <thead>
     <tr>
-      <th>Reference</th>
+      <th>Order Ref#</th>
       <th>Product</th>
       <th>Quantity</th>
+      <th>Price (each)</th>
+      <th>Total</th>
       <th class="actions">Actions</th>
     </tr>
     </thead>
@@ -15,6 +17,8 @@
       <td>{{ order.orderReferenceNumber }}</td>
       <td>{{ order.product.name }}</td>
       <td>{{ order.quantity }}</td>
+      <td>R{{ order.product.price | number:'1.2-2' }}</td>
+      <td>R{{ order.quantity * order.product.price | number:'1.2-2' }}</td>
       <td class="actions">
         <button class="update-btn" (click)="updateOrder(order)">Update</button>
         <button class="delete-btn" (click)="deleteOrder(order)">Delete</button>
@@ -29,7 +33,8 @@
 
 </div>
 
-<div class="modal" *ngIf="showModal">
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal">
   <div class="modal-content">
     <h3>Order {{ selectedOrder?.orderReferenceNumber }}</h3>
     <!--      <p><strong>Price:</strong> R{{ selectedOrder?.product.price }}</p>-->
@@ -40,6 +45,7 @@
       <button (click)="updateConfirmOrder(selectedOrder)">Update Order</button>
       <button class="cancel" (click)="closeModal()">Cancel</button>
     </div>
+  </div>
   </div>
 </div>
 
