@@ -14,7 +14,7 @@ export class SidebarCustomerComponent {
   constructor(private router: Router) {}
 
   logout() {
-    localStorage.removeItem('userRole');
+    localStorage.removeItem('loggedInUser');
     this.router.navigate(['/login']);
   }
 
